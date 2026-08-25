@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<link rel="manifest" href="manifest.json">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111827">
+<title>یادداشت‌های من</title>
+<style>
+:root{
+  --bg:#f5f7fb; --surface:#fff; --surface2:#f0f2f6; --text:#172033;
+  --muted:#7b8495; --border:#e5e8ef; --accent:#6d5dfc; --danger:#e5484d;
+  --shadow:0 12px 35px rgba(28,35,55,.08);
+}
+body.dark{
+  --bg:#0d1117; --surface:#161b22; --surface2:#21262d; --text:#f0f3f6;
+  --muted:#9da7b3; --border:#30363d; --accent:#8b7cff;
+  --shadow:0 12px 35px rgba(0,0,0,.25);
+}
+*{box-sizing:border-box}
+body{
+  margin:0; min-height:100vh; font-family:Tahoma,Arial,sans-serif;
+  background:var(--bg); color:var(--text); transition:.25s;
+}
+.container{width:min(1050px,92%);margin:auto;padding:30px 0 60px}
+header{
+  display:flex;align-items:center;justify-content:space-between;gap:15px;
+  margin-bottom:22px;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{
+  width:48px;height:48px;border-radius:15px;display:grid;place-items:center;
+  background:var(--accent);color:#fff;font-size:25px;box-shadow:0 8px 20px rgba(109,93,252,.25)
+}
+h1{font-size:25px;margin:0 0 4px}
+.subtitle{margin:0;color:var(--muted);font-size:13px}
+.header-actions{display:flex;gap:9px}
+.icon-btn,.new-btn,.modal-btn{
+  border:0;cursor:pointer;font-family:inherit;border-radius:13px;
+}
+.icon-btn{
+  width:45px;height:45px;background:var(--surface);color:var(--text);
+  border:1px solid var(--border);font-size:20px;
+}
+.new-btn{background:var(--accent);color:#fff;padding:13px 18px;font-size:14px;font-weight:bold}
+.search-wrap{position:relative;margin-bottom:22px}
+.search{
+  width:100%;padding:15px 48px 15px 16px;border:1px solid var(--border);
+  border-radius:16px;background:var(--surface);color:var(--text);
+  font:inherit;outline:none;box-shadow:var(--shadow)
+}
+.search:focus{border-color:var(--accent)}
+.search-icon{position:absolute;right:17px;top:13px;font-size:20px;color:var(--muted)}
+.notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.note{
+  background:var(--surface);border:1px solid var(--border);border-radius:20px;
+  padding:19px;min-height:190px;box-shadow:var(--shadow);
+  display:flex;flex-direction:column;position:relative;overflow:hidden;
+}
+.note::before{
+  content:"";position:absolute;right:0;top:0;bottom:0;width:4px;background:var(--note-color,var(--accent))
+}
+.note-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.note h3{margin:0 0 10px;font-size:18px;line-height:1.5}
+.pin{font-size:17px}
+.note p{margin:0;line-height:1.9;color:var(--muted);white-space:pre-wrap;flex:1}
+.date{font-size:11px;color:var(--muted);margin-top:14px}
+.actions{display:flex;gap:8px;margin-top:14px}
+.action{
+  border:0;border-radius:10px;padding:9px 12px;cursor:pointer;font-family:inherit
+}
+.edit{background:var(--surface2);color:var(--text)}
+.delete{background:rgba(229,72,77,.1);color:var(--danger)}
+.pin-btn{margin-right:auto;background:transparent;color:var(--muted);padding:5px}
+.empty{
+  grid-column:1/-1;text-align:center;padding:70px 20px;color:var(--muted);
+}
+.empty-icon{font-size:48px;margin-bottom:10px}
+.modal{
+  display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);
+  align-items:center;justify-content:center;padding:18px;z-index:10;
+}
+.modal.show{display:flex}
+.box{
+  width:min(620px,100%);background:var(--surface);border:1px solid var(--border);
+  border-radius:22px;padding:23px;box-shadow:0 25px 80px rgba(0,0,0,.25)
+}
+.box h2{margin:0 0 18px;font-size:21px}
+.input,.textarea,.color-select{
+  width:100%;border:1px solid var(--border);border-radius:13px;padding:13px;
+  font:inherit;background:var(--surface2);color:var(--text);outline:none;margin-bottom:12px
+}
+.textarea{min-height:190px;resize:vertical;line-height:1.8}
+.color-row{display:flex;align-items:center;gap:10px;margin-bottom:15px;color:var(--muted);font-size:13px}
+.color-select{margin:0;width:auto;padding:5px;height:40px}
+.modal-actions{display:flex;gap:9px}
+.modal-btn{padding:12px 18px}
+.save{background:var(--accent);color:#fff}.cancel{background:var(--surface2);color:var(--text)}
+@media(max-width:600px){
+  .container{padding-top:20px}.subtitle{display:none}h1{font-size:21px}
+  .new-btn{padding:11px 13px}.new-btn span{display:none}
+  .notes{grid-template-columns:1fr}.note{min-height:175px}
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="brand">
+      <div class="logo">✎</div>
+      <div><h1>یادداشت‌های من</h1><p class="subtitle">ایده‌ها و نوشته‌های خودت را اینجا نگه دار</p></div>
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn" id="themeBtn" title="حالت تاریک">🌙</button>
+      <button class="new-btn" id="newNoteBtn">＋ <span>یادداشت جدید</span></button>
+    </div>
+  </header>
+
+  <div class="search-wrap">
+    <span class="search-icon">⌕</span>
+    <input id="searchInput" class="search" type="search" placeholder="جستجو در یادداشت‌ها...">
+  </div>
+
+  <div id="notes" class="notes"></div>
+</div>
+
+<div id="modal" class="modal">
+  <div class="box">
+    <h2 id="modalTitle">یادداشت جدید</h2>
+    <input id="titleInput" class="input" placeholder="عنوان یادداشت">
+    <textarea id="contentInput" class="textarea" placeholder="متن یادداشت را بنویس..."></textarea>
+    <div class="color-row">
+      <span>رنگ یادداشت:</span>
+      <input id="colorInput" class="color-select" type="color" value="#6d5dfc">
+    </div>
+    <div class="modal-actions">
+      <button id="saveBtn" class="modal-btn save">ذخیره یادداشت</button>
+      <button id="cancelBtn" class="modal-btn cancel">انصراف</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const notesEl=document.getElementById("notes");
+const modal=document.getElementById("modal");
+const titleInput=document.getElementById("titleInput");
+const contentInput=document.getElementById("contentInput");
+const colorInput=document.getElementById("colorInput");
+const searchInput=document.getElementById("searchInput");
+const modalTitle=document.getElementById("modalTitle");
+let notes=JSON.parse(localStorage.getItem("myNotes")||"[]");
+let editingId=null;
+
+const savedTheme=localStorage.getItem("theme");
+if(savedTheme==="dark") document.body.classList.add("dark");
+document.getElementById("themeBtn").textContent=document.body.classList.contains("dark")?"☀️":"🌙";
+
+document.getElementById("themeBtn").onclick=()=>{
+  document.body.classList.toggle("dark");
+  const dark=document.body.classList.contains("dark");
+  localStorage.setItem("theme",dark?"dark":"light");
+  document.getElementById("themeBtn").textContent=dark?"☀️":"🌙";
+};
+
+function save(){localStorage.setItem("myNotes",JSON.stringify(notes));}
+
+function openModal(note=null){
+  editingId=note?note.id:null;
+  modalTitle.textContent=note?"ویرایش یادداشت":"یادداشت جدید";
+  titleInput.value=note?note.title:"";
+  contentInput.value=note?note.content:"";
+  colorInput.value=note?.color||"#6d5dfc";
+  modal.classList.add("show"); titleInput.focus();
+}
+function closeModal(){
+  modal.classList.remove("show");editingId=null;
+  titleInput.value="";contentInput.value="";
+}
+function render(){
+  const q=searchInput.value.trim().toLowerCase();
+  const list=notes.filter(n=>(n.title+" "+n.content).toLowerCase().includes(q));
+  notesEl.innerHTML="";
+  if(!list.length){
+    notesEl.innerHTML=`<div class="empty"><div class="empty-icon">📝</div>
+    ${q?"یادداشتی پیدا نشد.":"هنوز یادداشتی نداری؛ اولین یادداشتت را بساز!"}</div>`;
+    return;
+  }
+  list.forEach(note=>{
+    const card=document.createElement("article");
+    card.className="note"; card.style.setProperty("--note-color",note.color||"#6d5dfc");
+    card.innerHTML=`
+      <div class="note-top"><h3></h3><span class="pin">${note.pinned?"📌":""}</span></div>
+      <p></p>
+      <div class="date">${new Date(note.updatedAt).toLocaleString("fa-IR")}</div>
+      <div class="actions">
+        <button class="action edit">ویرایش</button>
+        <button class="action delete">حذف</button>
+        <button class="action pin-btn" title="سنجاق">📌</button>
+      </div>`;
+    card.querySelector("h3").textContent=note.title||"بدون عنوان";
+    card.querySelector("p").textContent=note.content;
+    card.querySelector(".edit").onclick=()=>openModal(note);
+    card.querySelector(".delete").onclick=()=>{
+      if(confirm("این یادداشت حذف شود؟")){notes=notes.filter(n=>n.id!==note.id);save();render();}
+    };
+    card.querySelector(".pin-btn").onclick=()=>{
+      note.pinned=!note.pinned;notes.sort((a,b)=>Number(b.pinned)-Number(a.pinned));save();render();
+    };
+    notesEl.appendChild(card);
+  });
+}
+document.getElementById("newNoteBtn").onclick=()=>openModal();
+document.getElementById("cancelBtn").onclick=closeModal;
+document.getElementById("saveBtn").onclick=()=>{
+  const title=titleInput.value.trim(),content=contentInput.value.trim();
+  if(!title&&!content){alert("لطفاً چیزی برای ذخیره بنویس.");return;}
+  if(editingId){
+    const n=notes.find(x=>x.id===editingId);
+    Object.assign(n,{title,content,color:colorInput.value,updatedAt:Date.now()});
+  }else{
+    notes.unshift({id:Date.now().toString(),title,content,color:colorInput.value,pinned:false,updatedAt:Date.now()});
+  }
+  save();render();closeModal();
+};
+searchInput.oninput=render;
+modal.onclick=e=>{if(e.target===modal)closeModal();};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal();});
+render();
+</script>
+<script>if("serviceWorker" in navigator) window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js"));</script></body>
+</html>
